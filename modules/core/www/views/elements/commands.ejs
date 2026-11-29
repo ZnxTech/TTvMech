@@ -17,6 +17,10 @@
             hx-put="/api/v1/commands/<%= command.trigger %>"
             hx-swap="none">
             <div class="flx row g-1 x-end">
+                <label class="rad-btn tx-b mrg-auto-left" for="command-<%= command.trigger %>-input_active">
+                    <input id="command-<%= command.trigger %>-input_active" class="rad-chk" type="checkbox" name="active" <%= command.active ? "checked" : "" %>>
+                    Enabled
+                </label>
                 <div class="flx col flx-1">
                     <label for="command-<%= command.trigger %>-input_chat_cooldown">Chat Cooldown:</label>
                     <input id="command-<%= command.trigger %>-input_chat_cooldown" type="number" name="chat_cooldown" value="<%= command.user_cooldown %>" required>

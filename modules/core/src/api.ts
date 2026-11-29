@@ -328,6 +328,7 @@ export namespace API.V1 {
 	ROUTER.route("/commands/:command_trigger")
 		.put(Auth.middleSessionAuth(true, false), (req, res) => {
 			const body = Z.object({
+				active: Z.literal("on").optional(),
 				chat_cooldown: Z.coerce.number().int().min(0),
 				user_cooldown: Z.coerce.number().int().min(0),
 				req_score: Z.coerce.number().int(),
@@ -340,8 +341,26 @@ export namespace API.V1 {
 			}
 
 			const trigger = req.params.command_trigger;
-			const sql_res = db.update(tables.commands).set(body.data).where(eq(tables.commands.trigger, trigger)).run();
-			manager.editCommand(trigger, body.data);
+			const sql_res = db
+				.update(tables.commands)
+				.set({
+					active: body.data.active === "on",
+					chat_cooldown: body.data.chat_cooldown,
+					user_cooldown: body.data.user_cooldown,
+					req_score: body.data.req_score,
+					response: body.data.response,
+					description: body.data.description,
+				})
+				.where(eq(tables.commands.trigger, trigger))
+				.run();
+			manager.editCommand(trigger, {
+				active: body.data.active === "on",
+				chat_cooldown: body.data.chat_cooldown,
+				user_cooldown: body.data.user_cooldown,
+				req_score: body.data.req_score,
+				response: body.data.response,
+				description: body.data.description,
+			});
 
 			const triggers = JSON.stringify({
 				"ttv:reloadCommands": null,

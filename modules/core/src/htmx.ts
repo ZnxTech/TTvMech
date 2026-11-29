@@ -68,6 +68,7 @@ export namespace HTMX.V1 {
 		const commands = db
 			.select({
 				trigger: tables.commands.trigger,
+				active: tables.commands.active,
 				user_cooldown: tables.commands.user_cooldown,
 				chat_cooldown: tables.commands.chat_cooldown,
 				req_score: tables.commands.req_score,

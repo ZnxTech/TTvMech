@@ -368,6 +368,7 @@ export class Manager {
 	public editCommand(
 		command_trigger: string,
 		command_opts: {
+			active?: boolean;
 			req_score?: number;
 			user_cooldown?: number;
 			chat_cooldown?: number;
@@ -377,23 +378,27 @@ export class Manager {
 	) {
 		const command = this.commands.get(command_trigger);
 		if (command) {
-			if (command_opts.req_score) {
+			if (command_opts.active !== undefined) {
+				command.active = command_opts.active;
+			}
+
+			if (command_opts.req_score !== undefined) {
 				command.req_score = command_opts.req_score;
 			}
 
-			if (command_opts.user_cooldown) {
+			if (command_opts.user_cooldown !== undefined) {
 				command.user_cooldown = command_opts.user_cooldown;
 			}
 
-			if (command_opts.chat_cooldown) {
+			if (command_opts.chat_cooldown !== undefined) {
 				command.chat_cooldown = command_opts.chat_cooldown;
 			}
 
-			if (command_opts.description) {
+			if (command_opts.description !== undefined) {
 				command.description = command_opts.description;
 			}
 
-			if (command_opts.response) {
+			if (command_opts.response !== undefined) {
 				command.response = command_opts.response;
 			}
 		}
