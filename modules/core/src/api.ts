@@ -223,7 +223,8 @@ export namespace API.V1 {
 
 	ROUTER.route("/settings").put(Auth.middleSessionAuth(true, true), (req, res) => {
 		const body = Z.object({
-			cmd_prefix: Z.string().trim().min(1).max(64),
+			// prettier-ignore
+			cmd_prefix: Z.string().min(1).max(64).transform(z => z.replaceAll(/\s*/g, "")),
 			root_path: Z.string(),
 			mod_score: Z.coerce.number().int(),
 			ban_score: Z.coerce.number().int(),
@@ -276,7 +277,8 @@ export namespace API.V1 {
 
 	ROUTER.route("/commands").post(Auth.middleSessionAuth(true, false), (req, res) => {
 		const body = Z.object({
-			trigger: Z.string().trim().nonempty(),
+			// prettier-ignore
+			trigger: Z.string().nonempty().transform(z => z.replaceAll(/\s*/g, "")),
 			chat_cooldown: Z.coerce.number().int().min(0),
 			user_cooldown: Z.coerce.number().int().min(0),
 			req_score: Z.coerce.number().int(),
