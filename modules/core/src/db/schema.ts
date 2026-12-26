@@ -106,7 +106,7 @@ export const table_commands = sqliteTable("commands", (t) => ({
 
 export const table_command_aliases = sqliteTable("command_aliases", (t) => ({
 	// prettier-ignore
-	trigger: t.text().primaryKey().references(() => table_commands.trigger, {
+	trigger: t.text().notNull().references(() => table_commands.trigger, {
 		onDelete: "cascade",
 		onUpdate: "cascade",
 	}),
